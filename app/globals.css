@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-display: "Cabinet Grotesk", system-ui, sans-serif;
+  --font-sans: "Satoshi", system-ui, sans-serif;
+
+  --color-yuki-purple: #7C3AED;
+  --color-yuki-purple-dark: #5500C2;
+  --color-yuki-indigo: #2A0070;
+  --color-yuki-pale: #F7EBFF;
+  --color-surface: #1E1C1C;
+  --color-surface-2: #252323;
+  --color-surface-3: #2E2C2C;
+  --color-muted: #9E9A9A;
+  --color-label: #C084FC;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark theme (default) */
+html,
+html[data-theme="dark"] {
+  --yk-bg:            #131111;
+  --yk-surface:       #1E1C1C;
+  --yk-surface-2:     #252323;
+  --yk-surface-3:     #2E2C2C;
+  --yk-fg:            #F0EDEE;
+  --yk-muted:         #9E9A9A;
+  --yk-faint:         #666666;
+  --yk-border:        rgba(255,255,255,0.06);
+  --yk-border-soft:   rgba(255,255,255,0.05);
+  --yk-border-strong: rgba(255,255,255,0.08);
+  --yk-placeholder:   #878383;
+  --yk-nav-bg:        rgba(19,17,17,0.92);
+  --yk-fade:          #131111;
+  --yk-marquee-dot:   rgba(255,255,255,0.10);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light theme */
+html[data-theme="light"] {
+  --yk-bg:            #F7F6F3;
+  --yk-surface:       #EDECE8;
+  --yk-surface-2:     #E3E1DD;
+  --yk-surface-3:     #D9D7D2;
+  --yk-fg:            #18161A;
+  --yk-muted:         #706C70;
+  --yk-faint:         #9E9A9A;
+  --yk-border:        rgba(0,0,0,0.07);
+  --yk-border-soft:   rgba(0,0,0,0.05);
+  --yk-border-strong: rgba(0,0,0,0.10);
+  --yk-placeholder:   #B0ACAC;
+  --yk-nav-bg:        rgba(247,246,243,0.92);
+  --yk-fade:          #F7F6F3;
+  --yk-marquee-dot:   rgba(0,0,0,0.10);
 }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@layer utilities {
+  .animate-marquee    { animation: marquee 32s linear infinite; }
+  .animate-float      { animation: float 5s ease-in-out infinite; }
+
+  /* Semantic theme utilities */
+  .bg-yk-bg           { background-color: var(--yk-bg); }
+  .bg-yk-surface      { background-color: var(--yk-surface); }
+  .bg-yk-surface-2    { background-color: var(--yk-surface-2); }
+  .bg-yk-surface-3    { background-color: var(--yk-surface-3); }
+  .text-yk-fg         { color: var(--yk-fg); }
+  .text-yk-muted      { color: var(--yk-muted); }
+  .text-yk-faint      { color: var(--yk-faint); }
+
+  .hover\:text-yk-fg:hover        { color: var(--yk-fg); }
+  .hover\:bg-yk-surface-3:hover   { background-color: var(--yk-surface-3); }
+  .group:hover .group-hover\:text-yk-fg { color: var(--yk-fg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+  .animate-float   { animation: none; }
+}
+
+html { scroll-behavior: smooth; }
+
+/* Hero height: phones get auto-height (cards sit right under the heading);
+   tablets+ lock to one viewport so it never overscrolls. */
+.hero-h {
+  height: auto;
+}
+
+/* Hero cards stage: responsive scale-down, preserving arc formation */
+.cards-scale-wrapper {
+  transform: scale(0.42);
+  transform-origin: top center;
+}
+@media (min-width: 480px)  { .cards-scale-wrapper { transform: scale(0.57); } }
+@media (min-width: 640px)  { .cards-scale-wrapper { transform: scale(0.68); } }
+@media (min-width: 768px)  { .cards-scale-wrapper { transform: scale(0.82); } }
+@media (min-width: 1024px) { .cards-scale-wrapper { transform: scale(1);    } }
+
+/* Right-column hero card scale (2-col layout, narrower slot) */
+.cards-rhs-scale {
+  transform: scale(0.42);
+  transform-origin: center center;
+}
+@media (min-width: 480px)  { .cards-rhs-scale { transform: scale(0.57); } }
+@media (min-width: 640px)  { .cards-rhs-scale { transform: scale(0.68); } }
+@media (min-width: 768px)  { .cards-rhs-scale { transform: scale(0.75); } }
+@media (min-width: 1024px) { .cards-rhs-scale { transform: scale(0.80); } }
+@media (min-width: 1280px) { .cards-rhs-scale { transform: scale(0.90); } }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--yk-bg);
+  color: var(--yk-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #7C3AED;
+  color: #ffffff;
 }
